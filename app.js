@@ -699,7 +699,7 @@ $('insClose').onclick = hideInstall;
 $('install').onclick = e => { if(e.target === $('install')) hideInstall(); };
 window.addEventListener('appinstalled', () => { installEvt = null; hideInstall(); });
 
-/* شاشة التحميل: تختفي بعد ٥ ثوانٍ (شريط التقدم تحرّكه CSS)، ثم تُستأنف حركات الصفحة */
+/* شاشة التحميل: تختفي بعد ٣ ثوانٍ (شريط التقدم تحرّكه CSS)، ثم تُستأنف حركات الصفحة */
 setTimeout(() => {
   const sp = $('splash');
   sp.classList.add('out');
@@ -707,4 +707,4 @@ setTimeout(() => {
   setTimeout(() => sp.remove(), 650);
   splashDone = true;
   scheduleInstall();
-}, 5000);
+}, 3000);

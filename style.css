@@ -398,10 +398,16 @@ main{width:100%;max-width:560px;flex:1;display:flex;flex-direction:column}
 /* يبدأ الطفو من نفس الوضع الذي تنتهي عنده القفزة حتى لا يقفز الشعار فجأة */
 @keyframes spFloat{0%,100%{transform:none}50%{transform:translateY(-14px) scale(1.07) rotate(2deg)}}
 .sp-track{width:min(62vw,280px);height:14px;border-radius:999px;background:rgba(255,255,255,.65);overflow:hidden}
-/* شريط التقدم ينزلق من اليمين بحركة CSS خلال ٥ ثوانٍ بدل تغيير العرض بالجافا سكربت في كل إطار */
+/* شريط التقدم ينزلق من اليمين بحركة CSS خلال ٣ ثوانٍ بدل تغيير العرض بالجافا سكربت في كل إطار */
 .sp-fill{width:100%;height:100%;border-radius:999px;background:linear-gradient(90deg,#A78BFA,#7C3AED);
-  transform:translateX(100%);will-change:transform;animation:spFill 5s linear forwards}
+  transform:translateX(100%);will-change:transform;animation:spFill 3s linear forwards}
 @keyframes spFill{to{transform:none}}
+/* شعار الشركة المبرمجة: صغير في أسفل منتصف شاشة التحميل */
+.sp-dev{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));height:56px;width:auto;transform:translateX(-50%);opacity:0;animation:devIn .6s ease-out .5s forwards}
+@keyframes devIn{to{opacity:1}}
+/* الشاشات القصيرة (أفقي): شعار أصغر ومسافة سفلية حتى لا يتداخل مع الشعار وشريط التقدم */
+@media(max-height:520px){#splash{padding-bottom:54px;gap:22px}.sp-logo{width:min(62vw,280px,42vh)}.sp-dev{height:42px;bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.sp-dev{animation:none;opacity:1}}
 /* أثناء شاشة التحميل تتوقف حركات ما خلفها (السحب وبريق الشعار وتوهّجه) ليبقى الجهاز متفرغًا لحركة الشعار */
 .loading > :not(#splash),.loading > :not(#splash) *,.loading .hl::after,.loading .cloud::before,.loading .cloud::after{animation-play-state:paused!important}
 
